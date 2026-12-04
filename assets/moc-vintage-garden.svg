@@ -3,10 +3,22 @@
  <linearGradient id="sky" x2="600" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#ffedaa"/><stop offset="1" stop-color="#f0c85f"/></linearGradient>
  <linearGradient id="sand" x2="0" y2="180"><stop stop-color="#eac163"/><stop offset="1" stop-color="#c99d46"/></linearGradient>
  <linearGradient id="leaf"><stop stop-color="#b1ba6b"/><stop offset=".5" stop-color="#788b46"/><stop offset="1" stop-color="#455b30"/></linearGradient>
- <linearGradient id="glass"><stop stop-color="#644a20"/><stop offset=".18" stop-color="#a77a2d"/><stop offset=".38" stop-color="#d9ac53"/><stop offset=".56" stop-color="#bc8a35"/><stop offset="1" stop-color="#62441c"/></linearGradient>
- <linearGradient id="lid"><stop stop-color="#272d24"/><stop offset=".45" stop-color="#586045"/><stop offset="1" stop-color="#22281f"/></linearGradient>
+ <linearGradient id="frosted-glass">
+  <stop stop-color="#b49e79"/><stop offset=".19" stop-color="#f3e9d5"/>
+  <stop offset=".52" stop-color="#e7d7b8"/><stop offset=".83" stop-color="#faf1de"/><stop offset="1" stop-color="#aa8e63"/>
+ </linearGradient>
+ <linearGradient id="clear-cap">
+  <stop stop-color="#aa8f6a" stop-opacity=".35"/><stop offset=".15" stop-color="#fffaf1" stop-opacity=".66"/>
+  <stop offset=".52" stop-color="#fff8e9" stop-opacity=".12"/><stop offset=".87" stop-color="#fff9eb" stop-opacity=".49"/><stop offset="1" stop-color="#92734d" stop-opacity=".35"/>
+ </linearGradient>
+ <linearGradient id="gold-collar">
+  <stop stop-color="#6a3907"/><stop offset=".17" stop-color="#c99328"/><stop offset=".31" stop-color="#fff0a4"/>
+  <stop offset=".44" stop-color="#d9a43a"/><stop offset=".62" stop-color="#794706"/><stop offset=".78" stop-color="#f5cc60"/><stop offset="1" stop-color="#9b630e"/>
+ </linearGradient>
+ <linearGradient id="gold-label" x2="0" y2="1">
+  <stop stop-color="#d9a223"/><stop offset=".38" stop-color="#9d6510"/><stop offset="1" stop-color="#342515"/>
+ </linearGradient>
  <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f8e8b7"/><stop offset="1" stop-color="#cdb47b"/></linearGradient>
- <linearGradient id="label"><stop stop-color="#fff7dc"/><stop offset="1" stop-color="#eddda7"/></linearGradient>
  <radialGradient id="sun"><stop stop-color="#fff5be"/><stop offset="1" stop-color="#f9db7d"/></radialGradient>
  <filter id="shadow" x="-60%" y="-30%" width="220%" height="180%"><feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#6e4c22" flood-opacity=".24"/></filter>
  <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
@@ -21,16 +33,23 @@
 <g opacity=".92" stroke="#526539" stroke-width="5" stroke-linecap="round"><path d="M452 550C430 414 458 365 491 265"/><path d="M449 488C486 433 501 417 538 403"/><path d="M443 447C410 403 397 372 389 330"/></g>
 <g fill="url(#leaf)" filter="url(#shadow)"><use href="#petal" transform="translate(467 381) rotate(55) scale(.75)"/><use href="#petal" transform="translate(456 428) rotate(-20) scale(.7)"/><use href="#petal" transform="translate(452 493) rotate(72) scale(.68)"/><use href="#petal" transform="translate(437 442) rotate(-48) scale(.67)"/><use href="#petal" transform="translate(489 308) rotate(23) scale(.65)"/></g>
 <g filter="url(#shadow)"><path d="M149 529H418V569C418 610 149 610 149 569Z" fill="url(#stone)"/><ellipse cx="283.5" cy="530" rx="134.5" ry="33" fill="#fff0c7"/><ellipse cx="283.5" cy="529" rx="116" ry="24" stroke="#e9d7a7"/></g>
-<g transform="rotate(-9 279 360)" filter="url(#shadow)">
- <rect x="236" y="154" width="73" height="29" rx="5" fill="url(#lid)"/><rect x="252" y="131" width="69" height="27" rx="7" fill="url(#lid)"/><circle cx="309" cy="143" r="3" fill="#c7c8a6"/>
- <rect x="233" y="181" width="79" height="23" rx="4" fill="#3b422d"/><path d="M233 202C225 212 214 216 214 236V484Q214 511 239 513H307Q333 511 333 484V236C333 218 319 210 312 202Z" fill="url(#glass)"/>
- <path d="M229 238V479" stroke="#ffe6a3" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
- <rect x="216" y="280" width="115" height="157" rx="2" fill="url(#label)"/>
- <circle cx="273" cy="310" r="15" stroke="#9c914c"/><path d="M264 318C262 306 277 300 282 302C282 314 275 317 267 315M265 320L279 305" stroke="#6a7b43" stroke-width="1.5"/>
- <text x="273" y="346" text-anchor="middle" fill="#34442e" font-family="Georgia,serif" font-size="14" letter-spacing="-.5">Mộcceutics</text>
- <path d="M243 359H303" stroke="#c9b376"/>
- <text x="273" y="378" text-anchor="middle" fill="#53613c" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.3">BOTANICAL</text><text x="273" y="391" text-anchor="middle" fill="#53613c" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.3">HAIR CARE</text>
- <text x="273" y="421" text-anchor="middle" fill="#8c8653" font-family="Arial,sans-serif" font-size="7">100 ml · Minh họa</text>
+<g id="bottle-100ml" transform="rotate(-7 279 360)" filter="url(#shadow)">
+ <path d="M235 258h87c0 13 8 20 16 25 9 6 14 15 14 27v184c0 19-12 27-30 29h-87c-18-2-30-10-30-29V310c0-12 5-21 14-27 8-5 16-12 16-25Z" fill="url(#frosted-glass)" stroke="#aa9166" stroke-width="1.3"/>
+ <path d="M217 314v174m122-171v171" stroke="#fff8e6" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+ <path d="M206 318q72 12 145 0v147q-72 19-145 0Z" fill="url(#gold-label)"/>
+ <path d="M209 320q69 12 140 0m-140 143q69 17 140 0" stroke="#efc560" stroke-opacity=".62"/>
+ <text x="279" y="355" text-anchor="middle" fill="#fff4d5" font-family="Georgia,serif" font-size="14" font-weight="bold">MỘCCEUTICS</text>
+ <text x="279" y="377" text-anchor="middle" fill="#fff4d5" font-family="Georgia,serif" font-size="11">Xịt dưỡng tóc thảo mộc</text>
+ <path d="M255 433q22-13 42-43m-27 31q-14 0-17-10 15-1 20 7m7-7q13-11 22-7-6 12-22 7" stroke="#eed28b" stroke-width="1.5" stroke-linecap="round"/>
+ <g fill="#fff3d4"><circle cx="296" cy="392" r="4"/><circle cx="301" cy="387" r="3.5"/><circle cx="303" cy="394" r="3.5"/><circle cx="289" cy="402" r="4"/></g>
+ <text x="279" y="455" text-anchor="middle" fill="#fff4d5" font-family="Georgia,serif" font-size="14">100 ml</text>
+ <rect x="233" y="212" width="92" height="55" rx="7" fill="url(#gold-collar)" stroke="#a76d19"/>
+ <path d="M238 220q41-7 82 0m-82 41q41 5 82 0" stroke="#fff0a2" stroke-opacity=".75"/>
+ <rect x="251" y="188" width="56" height="29" rx="5" fill="#fff9ed" stroke="#d1bfa4"/>
+ <rect x="260" y="156" width="38" height="46" rx="7" fill="#fffdf5" stroke="#d1bfa4"/>
+ <circle cx="279" cy="166" r="4" fill="#b9a690" stroke="#e3d6c0"/>
+ <rect x="232" y="136" width="94" height="79" rx="10" fill="url(#clear-cap)" stroke="#aa8f6a" stroke-width="1.4"/>
+ <path d="M235 146q44-9 88 0m-87 64h86m-81-59v51" stroke="#fff9ec" stroke-opacity=".78" stroke-width="1.5" stroke-linecap="round"/>
 </g>
 <g fill="url(#leaf)" filter="url(#shadow)"><use href="#petal" transform="translate(171 566) rotate(-38) scale(.85)"/><use href="#petal" transform="translate(152 569) rotate(-80) scale(.6)"/></g>
 <g stroke="#fff6d3" stroke-width="2" stroke-linecap="round"><path d="M124 184V208M112 196H136"/><path d="M386 251V269M377 260H395"/></g>
