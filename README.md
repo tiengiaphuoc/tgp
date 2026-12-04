@@ -84,4 +84,4 @@ Hiện `cloudConfig.enabled:false`: chưa gửi email thật, chưa bật điề
 
 ## Yêu cầu soi sợi tóc
 
-Thẻ tại cuối Tiến trình cho xem mốc, chuẩn bị nháp và gửi yêu cầu khi backend xác nhận đủ điều kiện. Mỗi 1 triệu đồng/năm dương lịch từ mã hợp lệ = 1 lượt; giá trị do quản trị cấp, không khách tự khai. SQL bổ sung và chính sách mặc định tắt: `supabase/microscopy.sql`; hướng dẫn `docs/MICROSCOPY.md`. Khách và quản trị xem trạng thái/kết quả văn bản, không tự gửi email hoặc tạo vận đơn. Ảnh hiển vi, địa chỉ gửi mẫu, phí vận chuyển và SLA chưa được cấu hình; không tự hứa.
+Thẻ tại cuối Tiến trình cho xem mốc, chuẩn bị nháp và gửi yêu cầu khi backend xác nhận đủ điều kiện. Chai 20 ml cộng 1 điểm, chai 100 ml cộng 3 điểm, mỗi 12 điểm đổi một lượt và điểm dư được giữ lại. Chạy `supabase/loyalty.sql` sau `supabase/microscopy.sql`; hướng dẫn `docs/MICROSCOPY.md`. Khách và quản trị xem trạng thái/kết quả văn bản, không tự gửi email hoặc tạo vận đơn. Ảnh hiển vi, địa chỉ gửi mẫu, phí vận chuyển và SLA chưa được cấu hình; không tự hứa.

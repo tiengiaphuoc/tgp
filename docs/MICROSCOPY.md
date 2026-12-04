@@ -1,19 +1,17 @@
 # Quyền lợi soi sợi tóc — Mộcceutics
 
-## Chính sách đã chốt
+## Điểm tích lũy Mộcceutics
 
-- Mỗi **1.000.000đ giá trị mã hợp lệ tích lũy trong một năm dương lịch** (01/01–31/12 theo giờ Việt Nam) nhận 1 lượt soi sợi tóc miễn phí. 2 triệu = 2 lượt, 2,5 triệu = 2 lượt; phần còn lại trong năm chờ tích lũy thêm.
-- Tính theo **thời điểm kích hoạt mã** trong app. Đây là mốc của chương trình tích lũy mã, không tự chứng minh ngày mua trên hóa đơn. Cần ghi rõ điều này trên thẻ mã/chính sách cho khách. Không chuyển số dư sang năm sau; lượt phát sinh từ yêu cầu năm trước vẫn được xử lý theo yêu cầu đó.
-- Mỗi yêu cầu hợp lệ giữ 1 lượt; đang chờ/đã duyệt/đang xử lý/đã hoàn tất đều được tính. Từ chối hoặc khách hủy trước duyệt trả lại lượt. Chỉ một yêu cầu mở/khách để tránh gửi trùng; đủ 2 lượt thì gửi tiếp lượt thứ hai sau khi yêu cầu trước kết thúc.
-- Mã hoàn/hủy hàng hoặc giá trị chưa được quy đổi không tính. Khóa mã dùng để ngăn kích hoạt mới **không tự thu hồi** giá trị của mã đã dùng; nhân viên đối soát trong mục giá trị mã.
+- Mỗi mã chai 20 ml cộng 1 điểm, chai 100 ml cộng 3 điểm. Mỗi 12 điểm đổi được một lượt soi tóc và điểm chưa dùng được giữ lại qua các tháng, các năm.
+- Gửi yêu cầu giữ 12 điểm. Hủy trước khi duyệt hoặc bị từ chối trả lại điểm. Mỗi khách chỉ có một yêu cầu đang xử lý.
+- Quyền dùng app dành cho mã mới hết hạn ở mốc đầu tháng kế tiếp theo giờ Việt Nam. Nhiều mã trong tháng vẫn cộng điểm nhưng không cộng thêm tháng miễn phí. Hạn tặng đã cấp trước khi đổi chính sách được giữ.
+- Giá thuê bao cho tháng không có mã là 99.000đ. Hệ thống thanh toán thuê bao chưa được tích hợp.
 
 ## Bật hệ thống
 
-1. Chạy `supabase/microscopy.sql` sau ba tệp trước (`setup.sql`, `product-codes.sql`, `email-verification.sql`). Nút Sao chép SQL thiết lập đã gộp đủ bốn tệp.
-2. Trong Quản lý mã sản phẩm, khai **giá trị thực thanh toán tương ứng mỗi sản phẩm/mã**, sau giảm giá. Không nhập tổng cả hóa đơn cho từng mã nếu một đơn có nhiều sản phẩm. Mặc định 0 nghĩa là chưa cộng tích lũy, không phải suy ra khách chưa mua hàng.
-3. Giá trị được chụp lại khi mã kích hoạt. Các mã đã kích hoạt trước khi có tính năng này giữ giá trị 0; nhân viên đối soát hóa đơn và bổ sung qua “Yêu cầu soi tóc → Điều chỉnh giá trị mã đã kích hoạt”. Điều chỉnh được ghi lịch sử phía máy chủ. Không tự gán giá trị mới cho mã cũ mà chưa đối soát.
-4. Trước khi bật tiếp nhận, chủ thương hiệu phải xác định: đơn vị/người soi, địa chỉ/người nhận/số điện thoại nhận mẫu, quy cách lấy và đóng gói mẫu, số lượng/chiều dài sợi cần thiết, phí vận chuyển hai chiều nếu có, thời gian xử lý, cách trả kết quả, chính sách giữ/hủy mẫu và yêu cầu bảo vệ dữ liệu. Các mục này **chưa được cung cấp**, app không tự bịa địa chỉ, thời hạn hay lời hứa miễn phí vận chuyển.
-5. Đăng nhập quản trị thật → Yêu cầu soi tóc → bật chính sách khi đã sẵn sàng. Mặc định phía database là tắt; prototype chưa kết nối Supabase chỉ lưu nháp trên thiết bị, không giả báo yêu cầu đã gửi hoặc khách đủ điều kiện.
+1. Chạy `supabase/loyalty.sql` sau `microscopy.sql` và các tệp phụ thuộc. Nút sao chép SQL thiết lập đã gồm migration này.
+2. Khi nhập bộ mã mới, chọn dung tích thật của chai. Với mã cũ, dùng mục **Xác nhận dung tích cho mã cũ** sau khi đối soát. Hệ thống không suy dung tích từ giá mua và giữ trạng thái các yêu cầu soi đã có.
+3. Xác nhận người nhận mẫu, cách lấy và đóng gói, phí vận chuyển, thời gian xử lý và cách nhận kết quả trước khi bật tiếp nhận trong mục **Yêu cầu soi tóc**.
 
 ## Khách hàng
 

@@ -53,7 +53,7 @@ on conflict do nothing;
 
 ## Phạm vi dữ liệu và giới hạn
 
-- Chỉ gửi tên, email và mã sản phẩm bắt buộc trong form, điện thoại tùy chọn, mục tiêu, giờ nhắc và thống kê số lần tự ghi nhận, ngày gần nhất, thời điểm đồng ý. Không gửi ảnh, ghi chú sức khỏe, triệu chứng hoặc kết quả quét.
+- Chỉ gửi tên, email và mã sản phẩm nếu có, điện thoại tùy chọn, mục tiêu, giờ nhắc và thống kê số lần tự ghi nhận, ngày gần nhất, thời điểm đồng ý. Không gửi ảnh, ghi chú sức khỏe, triệu chứng hoặc kết quả quét.
 - Khách chưa đồng ý: không tạo phiên đăng nhập ẩn danh và không gửi hồ sơ. Quyền được kiểm tra bằng Row Level Security trong database, không chỉ ở giao diện.
 - Danh tính khách gắn với phiên ẩn danh trong trình duyệt. Xóa dữ liệu trình duyệt, đổi điện thoại hoặc dùng trình duyệt khác có thể tạo hồ sơ khác. Chưa có đăng nhập khách bằng OTP/khôi phục liên thiết bị. Số điện thoại/email chưa xác minh. Nếu đã mất phiên thiết bị, app không thể xác nhận xóa hồ sơ cũ; cần chủ dự án xử lý hồ sơ đó trong Supabase.
 - Khi rút chia sẻ, chỉ xóa hồ sơ và ghi chú chăm sóc; tài khoản ẩn danh kỹ thuật có thể còn trong Supabase Auth để dùng lại trên thiết bị. Việc xóa toàn bộ tài khoản Auth cần thao tác quản trị máy chủ.
@@ -64,13 +64,13 @@ on conflict do nothing;
 
 ## Bộ mã sản phẩm và chính sách tặng app
 
-Chạy thêm `supabase/product-codes.sql` sau `setup.sql`. Nút Sao chép SQL trên trang `database-setup.html` đã gộp hai tệp; nếu đã cài trước đây, chỉ cần chạy tệp bổ sung.
+Trang `database-setup.html` gộp các tệp SQL thiết lập, gồm `supabase/loyalty.sql` sau `supabase/microscopy.sql`. Nếu các tệp cũ đã được cài, chạy riêng `supabase/loyalty.sql`.
 
-Sau khi cấu hình Supabase, đăng nhập quản trị thật → **Quản lý mã sản phẩm**. Nhập mã đã in (mỗi dòng một mã, tối đa 200/lần), số ngày tặng và hạn kích hoạt tùy chọn. Mặc định 30 trong form chỉ là giá trị khởi đầu để sửa, chưa phải chính sách đã công bố. Hạn ngày tính đến cuối ngày giờ Việt Nam. Có nút tạo 20 mã ngẫu nhiên mạnh; cần lưu vào hệ thống rồi mới in/gửi cho khách. Không đăng bộ mã thật lên GitHub, không gửi qua chat công khai. Không có mã thực được tạo trong source.
+Trong quản trị → **Quản lý mã sản phẩm**, nhập mỗi dòng một mã (tối đa 200), chọn dung tích 20 ml hoặc 100 ml và hạn kích hoạt nếu có. Có thể tạo 20 mã ngẫu nhiên rồi lưu trước khi in. Giữ danh sách mã thật trong hệ thống quản trị.
 
 Khách nhập mã ở lần khai báo đầu hoặc trong Cá nhân, lưu hồ sơ và đồng ý chia sẻ. Khi lưu, app kiểm tra/kích hoạt qua máy chủ; có nút kiểm tra lại trong phần ưu đãi. Chưa cấu hình hoặc lỗi mạng: mã chỉ là dữ liệu chưa xác thực, không tự cấp quyền. Kiểm tra bên quản trị không tiêu thụ mã.
 
-Một mã dùng cho một hồ sơ; gửi lại cùng mã không gia hạn thêm; mã mua tiếp còn hợp lệ sẽ cộng số ngày vào quyền đang còn (hoặc tính từ hiện tại khi quyền đã hết). Mã hết hạn kích hoạt/bị khóa không được dùng mới. Khóa mã không rút lại quyền đã tặng. Mã trùng trong đợt nhập được bỏ qua, không sửa thời hạn mã cũ. Máy chủ khóa giao dịch để tránh dùng hai lần, giới hạn 8 lần thử/15 phút theo danh tính thiết bị.
+Mỗi mã dùng một lần. Mã mới kích hoạt cấp quyền miễn phí tới đầu tháng sau theo giờ Việt Nam, không rút ngắn hạn đã cấp. Nhiều mã trong cùng tháng cộng điểm theo dung tích nhưng không cộng thêm tháng. Mã trùng được bỏ qua; mã khóa hoặc hết hạn không kích hoạt được. Máy chủ giới hạn 8 lần thử/15 phút.
 
 Quyền lợi và lịch sử đổi mã lưu riêng ở máy chủ, khách không tự sửa thời hạn. Chúng không bị đặt lại khi khách xóa hồ sơ liên hệ; lịch sử mã đã dùng được giữ để ngăn tái sử dụng, kể cả khi tài khoản Auth bị xóa (ID có thể được bỏ nhưng mã vẫn đã dùng). Khách đổi máy/xóa trình duyệt chưa khôi phục được quyền bằng OTP; cần thương hiệu hỗ trợ, không tự chuyển quyền chỉ vì trùng số điện thoại chưa xác minh.
 
@@ -91,7 +91,7 @@ SQL mới yêu cầu email đã xác nhận và trùng với email Auth khi tạ
 
 ## Quyền lợi soi sợi tóc
 
-Chạy thêm `supabase/microscopy.sql` sau ba tệp trước. Quyền lợi tính mỗi 1.000.000đ giá trị mã hợp lệ/năm dương lịch = 1 lượt, chỉ dùng giá trị do quản trị khai và được chụp tại lúc kích hoạt mã. Chính sách tiếp nhận mặc định tắt. Chi tiết vận hành, đối soát mã cũ, hồ sơ yêu cầu, giữ lượt và giới hạn quan sát ở `docs/MICROSCOPY.md`.
+Chạy thêm `supabase/microscopy.sql` sau ba tệp trước rồi chạy `supabase/loyalty.sql`. Chai 20 ml cộng 1 điểm, chai 100 ml cộng 3 điểm, mỗi 12 điểm đổi một lượt và điểm dư được giữ lại. Chính sách tiếp nhận mặc định tắt. Chi tiết vận hành, đối soát mã cũ, hồ sơ yêu cầu, giữ lượt và giới hạn quan sát ở `docs/MICROSCOPY.md`.
 
 Ảnh kết quả soi: chạy thêm `supabase/microscopy-images.sql` sau `microscopy.sql` để có kho riêng tư, xem chi tiết trong `docs/MICROSCOPY.md`.
 

@@ -1,7 +1,7 @@
 import {cloudConfig} from './cloud-config.js?v=customer-login-33';
 import {customerMemorySession} from './customer-vault.js?v=customer-login-33';
 import {createFullSync} from './full-sync.js?v=sync-live-30';
-import {createCloudClient,profilePayload} from './cloud-client.js?v=customer-login-33';
+import {createCloudClient,profilePayload} from './cloud-client.js?v=loyalty-35';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createProfileSync(getState,{onRestore=()=>{},canSync=()=>true}={}){
  const requireAccount=cloudConfig.enabled&&cloudConfig.customerLoginEnabled===true;const client=createCloudClient(requireAccount?{storage:customerMemorySession()}:{});const full=createFullSync(client,getState,onRestore);let timer,running=null,revision=0,stopping=false,paused=false,accountEpoch=0,status='Chưa chia sẻ hồ sơ',retryDelay=2000;
