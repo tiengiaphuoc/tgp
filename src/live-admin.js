@@ -1,6 +1,6 @@
 import {mountCustomerHistory} from './full-sync-admin.js?v=sync-live-30';
 import {mountCloudArticles} from './cloud-articles-admin.js?v=admin-studio-32';
-import {mountPromotionsAdmin} from './promotions-admin.js?v=promotion-poster-43';
+import {mountPromotionsAdmin} from './promotions-admin.js?v=promotion-publish-44';
 import {mountMicroscopyAdmin} from './microscopy-admin.js?v=loyalty-35';
 import {mountProductCodes} from './product-codes-admin.js?v=loyalty-35';
 import {createCloudClient} from './cloud-client.js?v=loyalty-35';
