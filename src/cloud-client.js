@@ -19,7 +19,12 @@ export function createCloudClient({config=cloudConfig,storage=localStorage,sessi
  async function performRequest(path,{method='GET',body,raw=false,token,headers={}}={}){
   if(!configured())throw new Error('Chưa cấu hình cơ sở dữ liệu chung.');
   const response=await fetcher(root()+path,{method,headers:{apikey:config.publishableKey,...(token?{Authorization:'Bearer '+token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:raw?body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(20000)});
-  if(!response.ok){const error=new Error(response.status===401?'Phiên đăng nhập hết hạn. Vui lòng thử đăng nhập lại.':response.status===403?'Tài khoản chưa có quyền truy cập dữ liệu này.':'Chưa kết nối được dữ liệu. Kiểm tra mạng và cấu hình Supabase.');error.status=response.status;if(path.startsWith('/auth/v1/')){let details;try{details=await response.json();}catch{}Object.assign(error,authErrorDetails(response.status,details,path.startsWith('/auth/v1/otp')||path==='/auth/v1/user'&&method==='PUT'));const retry=Number(response.headers.get('retry-after'));if(Number.isFinite(retry)&&retry>0)error.retryAfter=Math.min(3600,Math.ceil(retry));}throw error;}
+  if(!response.ok){const error=new Error(response.status===401?'Phiên đăng nhập hết hạn. Vui lòng thử đăng nhập lại.':response.status===403?'Tài khoản chưa có quyền truy cập dữ liệu này.':'Chưa kết nối được dữ liệu. Kiểm tra mạng và cấu hình Supabase.');error.status=response.status;if(path.startsWith('/rest/v1/promotions?')&&method==='POST'){
+   const detail=await response.json().catch(()=>null);
+   if(typeof detail?.code==='string'&&/^(?:PGRST\d{3}|[0-9A-Z]{5})$/.test(detail.code))error.code=detail.code;
+   error.promotionImageColumnMissing=['PGRST204','42703'].includes(error.code)
+     && /\bimage_(?:data|alt)\b/.test(String(detail?.message??''));
+  }if(path.startsWith('/auth/v1/')){let details;try{details=await response.json();}catch{}Object.assign(error,authErrorDetails(response.status,details,path.startsWith('/auth/v1/otp')||path==='/auth/v1/user'&&method==='PUT'));const retry=Number(response.headers.get('retry-after'));if(Number.isFinite(retry)&&retry>0)error.retryAfter=Math.min(3600,Math.ceil(retry));}throw error;}
   return response.status===204?null:response.text().then(text=>text?JSON.parse(text):null);
  }
  async function authImpl({anonymous=false}={}){

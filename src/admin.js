@@ -1,6 +1,6 @@
-import {mountPromotionsAdmin} from './promotions-admin.js?v=promotion-publish-44';
+import {mountPromotionsAdmin} from './promotions-admin.js?v=promotion-save-45';
 import {cloudConfig} from './cloud-config.js?v=customer-login-33';
-import {startLiveAdmin} from './live-admin.js?v=promotion-publish-44';
+import {startLiveAdmin} from './live-admin.js?v=promotion-save-45';
 import {loadPublication} from './article-store.js?v=sync-live-30';
 import {createArticleManager} from './article-manager.js?v=export-18';
 const articlePublication=await loadPublication();
