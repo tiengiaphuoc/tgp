@@ -1,7 +1,7 @@
 import {createCustomerAccount} from './customer-account.js?v=golden-liquid-41';
 import {loadPromotions,promotionsSection} from './promotions.js?v=connected-27';
 let promotionData=await loadPromotions();
-import {createMicroscopy} from './microscopy.js?v=loyalty-36';
+import {createMicroscopy} from './microscopy.js?v=microscopy-request-42';
 import {createEmailVerification} from './email-verification.js?v=customer-login-33';
 import {careProfileFields,readCareProfile,personalCarePlan} from './care-profile.js?v=care-12';
 import {createProductAccess,normalizeProductCode} from './product-access.js?v=loyalty-36';
