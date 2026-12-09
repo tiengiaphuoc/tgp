@@ -5,5 +5,19 @@ await as(admin);for(const [title,status,start,end]of [['Active','published','200
 await as(user);assert.deepEqual((await db.query('select title from promotions')).rows.map(r=>r.title),['Active']);await assert.rejects(db.exec("insert into promotions(title,body,starts_on,ends_on)values('Spoof','Fake offer details','2000-01-01','2099-01-01')"));assert.equal((await db.query("update promotions set status='hidden' returning id")).rows.length,0);assert.equal((await db.query('delete from promotions returning id')).rows.length,0);
 await as('','anon');assert.deepEqual((await db.query('select title from promotions')).rows.map(r=>r.title),['Active']);
 await as(admin);await db.exec("update promotions set status='hidden' where title='Active'");await as('','anon');assert.equal((await db.query('select * from promotions')).rows.length,0);
+await db.exec('reset role');
+for(const file of ['promotion-images.sql','promotion-images.sql'])await db.exec(await readFile(new URL('../supabase/'+file,import.meta.url),'utf8'));
+assert.equal((await db.query('select * from promotions')).rows.length,5);
+await as(admin);
+const poster='data:image/png;base64,YQ==';
+const insertPoster=(title,status,image,alt)=>db.query(
+ "insert into promotions(title,body,starts_on,ends_on,status,image_data,image_alt) values($1,'','2000-01-01','2099-12-31',$2,$3,$4)",
+ [title,status,image,alt]);
+await insertPoster('Poster active','published',poster,'Ưu đãi cho khách');
+await insertPoster('Poster draft','draft',poster,'Nội dung chưa công bố');
+await assert.rejects(insertPoster('Poster bad','published','data:image/svg+xml;base64,YQ==','Ảnh không hợp lệ'));
+await assert.rejects(insertPoster('Poster no alt','draft',poster,''));
+await as('','anon');
+assert.deepEqual((await db.query('select title,image_data from promotions')).rows,[{title:'Poster active',image_data:poster}]);
 console.log('PROMOTIONS_POLICY_PASS: anonymous/date-limited reads, drafts and hidden/expired/future content private, customer writes denied, admin publication/withdrawal, date validation and idempotent migration; real PostgreSQL fixture.');
 }finally{await db.close();}

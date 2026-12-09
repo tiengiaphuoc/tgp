@@ -1,5 +1,5 @@
 import {createCustomerAccount} from './customer-account.js?v=golden-liquid-41';
-import {loadPromotions,promotionsSection} from './promotions.js?v=connected-27';
+import {loadPromotions,promotionsSection} from './promotions.js?v=promotion-poster-43';
 let promotionData=await loadPromotions();
 import {createMicroscopy} from './microscopy.js?v=microscopy-request-42';
 import {createEmailVerification} from './email-verification.js?v=customer-login-33';
