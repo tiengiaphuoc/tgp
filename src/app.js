@@ -7,7 +7,7 @@ import {careProfileFields,readCareProfile,personalCarePlan} from './care-profile
 import {createProductAccess,normalizeProductCode} from './product-access.js?v=loyalty-36';
 import {washCard,washGuidance,washAction} from './wash-schedule.js?v=wash-10';
 import {createProfileSync} from './cloud-sync.js?v=loyalty-35';
-import {loadPublication,readEdits,buildPublication,renderArticle,escapeHtml as articleEscape} from './article-store.js?v=sync-live-30';
+import {loadPublication,readEdits,buildPublication,renderArticle,escapeHtml as articleEscape} from './article-store.js?v=article-youtube-46';
 const articlePublication=await loadPublication();
 const articlePreview=new URLSearchParams(location.search).get('preview')==='articles';
 const articles=articlePreview?buildPublication(articlePublication.posts,readEdits()).posts:articlePublication.posts;

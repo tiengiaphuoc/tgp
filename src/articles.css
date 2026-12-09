@@ -8,3 +8,5 @@
 .cms-editor input[type=file]{width:100%;overflow:hidden}
 @media(max-width:1000px){.cms-editor-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.cms-editor .section-heading>div{min-width:0;max-width:100%}.cms-editor-footer .btn{min-width:0}.cms-editor .form-row label{min-width:0}.cms-editor-grid>aside{width:100%}}
+
+.reader-body a,.reader-credits a{color:#3b703a;text-decoration:underline;overflow-wrap:anywhere}

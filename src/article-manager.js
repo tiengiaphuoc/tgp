@@ -1,4 +1,4 @@
-import {categories,escapeHtml as e,readEdits,saveEdits,buildPublication,renderArticle,validatePost,validatePublication} from './article-store.js';
+import {categories,escapeHtml as e,readEdits,saveEdits,buildPublication,renderArticle,validatePost,validatePublication} from './article-store.js?v=article-youtube-46';
 const labels={live:'Đang có trên website',draft:'Bản nháp trên thiết bị',ready:'Sẵn sàng xuất tệp',hidden:'Ẩn khi cập nhật website'};
 export function createArticleManager(canonical,{refresh,toast,sourceAvailable=true}){
  let edits=readEdits(),editing=null,query='',filter='all',cover='',dirty=false,loadingCover=false;

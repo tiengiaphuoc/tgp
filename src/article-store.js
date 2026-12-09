@@ -16,4 +16,19 @@ export async function loadPublication(){try{if(cloudConfig.articlesEnabled){cons
 export function readEdits(storage=localStorage){try{const data=JSON.parse(storage.getItem(CMS_KEY)||'{}');if(!data.edits)return {};const result={};for(const [id,edit]of Object.entries(data.edits)){if(!['draft','ready','hidden'].includes(edit.status))continue;try{const post=validatePost(edit.post);if(post.id===id)result[id]={post,status:edit.status};}catch{}}return result;}catch{return {};}}
 export function saveEdits(edits,storage=localStorage){storage.setItem(CMS_KEY,JSON.stringify({schemaVersion:1,edits}));}
 export function buildPublication(canonical,edits){const map=new Map(canonical.map(p=>[p.id,validatePost(p)]));for(const [id,e]of Object.entries(edits)){if(e.status==='hidden')map.delete(id);if(e.status==='ready')map.set(id,validatePost(e.post));}const posts=[...map.values()];if(posts.length>100)throw new Error('Tệp cập nhật hỗ trợ tối đa 100 bài.');return {schemaVersion:1,publishedAt:new Date().toISOString(),posts};}
-export function renderArticle(post){const p=validatePost(post),e=escapeHtml;return `${p.cover?`<img class="reader-cover" src="${e(p.cover)}" alt="Ảnh bìa ${e(p.title)}">`:''}<div class="reader-meta">${e(p.category)} · ${p.readMinutes} phút đọc · Cập nhật ${e(p.updatedAt)}</div><h2>${e(p.title)}</h2><p class="reader-excerpt">${e(p.excerpt)}</p><div class="reader-body">${p.body.split(/\n\s*\n/).map(x=>`<p>${e(x).replaceAll('\n','<br>')}</p>`).join('')}</div><div class="reader-credits"><p>Tác giả: ${e(p.author||'Chưa ghi nhận')}</p><p>${p.reviewer&&p.reviewedAt?`Người duyệt do người biên tập khai báo: ${e(p.reviewer)} · ${e(p.reviewedAt)}`:'Chưa xác nhận duyệt chuyên môn.'}</p>${p.sources?`<p>Nguồn tham khảo:<br>${e(p.sources).replaceAll('\n','<br>')}</p>`:''}<p>Nội dung tham khảo, không thay thế tư vấn y khoa.</p></div>`;}
+const youtubeHosts=new Set(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be']);
+function renderArticleText(text){
+ const links=/https?:\/\/[^\s<>"']+/gi;
+ let html='',cursor=0;
+ for(const match of text.matchAll(links)){
+  const token=match[0],url=token.replace(/[.,;:!?…。，！？)\]}]+$/u,'');
+  let parsed;
+  try{parsed=new URL(url);}catch{continue;}
+  if(!youtubeHosts.has(parsed.hostname)||parsed.username||parsed.password||parsed.port||parsed.pathname==='/')continue;
+  html+=escapeHtml(text.slice(cursor,match.index));
+  html+=`<a href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>`;
+  cursor=match.index+url.length;
+ }
+ return (html+escapeHtml(text.slice(cursor))).replaceAll('\n','<br>');
+}
+export function renderArticle(post){const p=validatePost(post),e=escapeHtml;return `${p.cover?`<img class="reader-cover" src="${e(p.cover)}" alt="Ảnh bìa ${e(p.title)}">`:''}<div class="reader-meta">${e(p.category)} · ${p.readMinutes} phút đọc · Cập nhật ${e(p.updatedAt)}</div><h2>${e(p.title)}</h2><p class="reader-excerpt">${e(p.excerpt)}</p><div class="reader-body">${p.body.split(/\n\s*\n/).map(x=>`<p>${renderArticleText(x)}</p>`).join('')}</div><div class="reader-credits"><p>Tác giả: ${e(p.author||'Chưa ghi nhận')}</p><p>${p.reviewer&&p.reviewedAt?`Người duyệt do người biên tập khai báo: ${e(p.reviewer)} · ${e(p.reviewedAt)}`:'Chưa xác nhận duyệt chuyên môn.'}</p>${p.sources?`<p>Nguồn tham khảo:<br>${renderArticleText(p.sources)}</p>`:''}<p>Nội dung tham khảo, không thay thế tư vấn y khoa.</p></div>`;}
